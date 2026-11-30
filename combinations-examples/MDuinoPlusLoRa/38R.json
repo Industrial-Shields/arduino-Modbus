@@ -1,0 +1,48 @@
+{
+  "name": "M-Duino 38R+ LoRa",
+  "pinSizeType": "uint8_t",
+  "digitalOutputs": [
+    "Q0_0",
+    "Q1_0"
+  ],
+  "digitalInputs": [
+    "I0_1",
+    "I1_0",
+    "I1_1"
+  ],
+  "analogOutputs": [
+    "A0_1",
+    "A0_2",
+    "A1_1",
+    "A1_2"
+  ],
+  "analogInputs": [
+    "I0_2",
+    "I0_3",
+    "I0_4",
+    "I0_5",
+    "I1_2",
+    "I1_3",
+    "I1_4",
+    "I1_5"
+  ],
+  "relays": [
+    "R0_1",
+    "R0_2",
+    "R0_3",
+    "R0_4",
+    "R0_5",
+    "R0_6",
+    "R0_7",
+    "R0_8",
+    "R1_1",
+    "R1_2",
+    "R1_3",
+    "R1_4",
+    "R1_5",
+    "R1_6",
+    "R1_7",
+    "R1_8"
+  ],
+  "ethernet": true
+}

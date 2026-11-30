@@ -36,7 +36,7 @@
 // Pin mapping for M-Duino 19R+
 uint8_t digitalOutputsPins[] = {
   Q0_0,
-  // Relays (uncomment to enable)
+  // Uncomment to enable
   // R0_1, R0_2, R0_3, R0_4, R0_5, R0_6, R0_7, R0_8
 };
 uint8_t digitalInputsPins[] = {

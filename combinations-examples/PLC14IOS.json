@@ -1,0 +1,28 @@
+{
+  "name": "ESP32 PLC 14",
+  "pinSizeType": "uint32_t",
+  "digitalOutputs": [
+    "Q0_0",
+    "Q0_1",
+    "Q0_2",
+    "Q0_3"
+  ],
+  "digitalInputs": [
+    "I0_0",
+    "I0_1",
+    "I0_2",
+    "I0_3",
+    "I0_4",
+    "I0_5",
+    "I0_6"
+  ],
+  "analogOutputs": [],
+  "analogInputs": [
+    "I0_7",
+    "I0_8"
+  ],
+  "relays": [
+    "R0_0"
+  ],
+  "ethernet": true
+}

@@ -1,0 +1,31 @@
+{
+  "name": "M-Duino 19R+ LoRa",
+  "pinSizeType": "uint8_t",
+  "digitalOutputs": [
+    "Q0_0"
+  ],
+  "digitalInputs": [
+    "I0_1"
+  ],
+  "analogOutputs": [
+    "A0_1",
+    "A0_2"
+  ],
+  "analogInputs": [
+    "I0_2",
+    "I0_3",
+    "I0_4",
+    "I0_5"
+  ],
+  "relays": [
+    "R0_1",
+    "R0_2",
+    "R0_3",
+    "R0_4",
+    "R0_5",
+    "R0_6",
+    "R0_7",
+    "R0_8"
+  ],
+  "ethernet": true
+}

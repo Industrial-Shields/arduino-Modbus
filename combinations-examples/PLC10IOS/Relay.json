@@ -1,0 +1,22 @@
+{
+  "name": "10 IOS PLC Relay",
+  "pinSizeType": "uint8_t",
+  "digitalOutputs": [],
+  "digitalInputs": [
+    "I0_0",
+    "I0_1",
+    "I0_2",
+    "I0_3",
+    "I0_4"
+  ],
+  "analogOutputs": [],
+  "analogInputs": [],
+  "relays": [
+    "R0_5",
+    "R0_6",
+    "R0_7",
+    "R0_8",
+    "R0_9"
+  ],
+  "ethernet": true
+}

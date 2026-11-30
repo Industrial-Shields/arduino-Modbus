@@ -1,0 +1,22 @@
+{
+  "name": "10 IOS PLC Digital",
+  "pinSizeType": "uint8_t",
+  "digitalOutputs": [
+    "Q0_5",
+    "Q0_6",
+    "Q0_7",
+    "Q0_8",
+    "Q0_9"
+  ],
+  "digitalInputs": [
+    "I0_0",
+    "I0_1",
+    "I0_2",
+    "I0_3",
+    "I0_4"
+  ],
+  "analogOutputs": [],
+  "analogInputs": [],
+  "relays": [],
+  "ethernet": true
+}

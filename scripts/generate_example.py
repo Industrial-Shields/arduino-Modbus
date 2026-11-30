@@ -124,7 +124,7 @@ def render_mapping(data: dict, indent: str) -> str:
         # Keep the trailing comma when relays follow, so uncommenting them is enough
         lines += pin_lines(pins, f"{indent}  ", trailing_comma=bool(relays))
         if relays:
-            lines.append(f"{indent}  // Relays (uncomment to enable)")
+            lines.append(f"{indent}  // Uncomment to enable")
             lines += pin_lines(relays, f"{indent}  // ", trailing_comma=False)
         lines.append(f"{indent}}};")
     return "\n".join(lines)

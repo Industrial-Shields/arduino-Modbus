@@ -1,0 +1,30 @@
+{
+  "name": "Ardbox Q AD",
+  "pinSizeType": "uint8_t",
+  "digitalOutputs": [
+    "Q0_7"
+  ],
+  "digitalInputs": [
+    "I0_0",
+    "I0_1",
+    "I0_2",
+    "I0_3"
+  ],
+  "analogOutputs": [
+    "A0_0",
+    "A0_1",
+    "A0_2",
+    "A0_3",
+    "A0_4",
+    "A0_5",
+    "A0_6"
+  ],
+  "analogInputs": [
+    "I0_4",
+    "I0_5",
+    "I0_6",
+    "I0_7"
+  ],
+  "relays": [],
+  "ethernet": false
+}

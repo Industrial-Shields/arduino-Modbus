@@ -1,0 +1,30 @@
+{
+  "name": "Ardbox Relay HF+",
+  "pinSizeType": "uint8_t",
+  "digitalOutputs": [],
+  "digitalInputs": [
+    "I0_0",
+    "I0_1",
+    "I0_2",
+    "I0_3"
+  ],
+  "analogOutputs": [
+    "A0_0",
+    "A0_1"
+  ],
+  "analogInputs": [
+    "I0_6",
+    "I0_7",
+    "I0_8",
+    "I0_9"
+  ],
+  "relays": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+  ],
+  "ethernet": false
+}
