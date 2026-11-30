@@ -3,6 +3,8 @@
 
 #include <Arduino.h>
 
+#include "ModbusPlatform.h"
+
 #define MODBUS_DATA_SIZE				(252) // bytes
 #define MODBUS_PDU_SIZE 				(1 + MODBUS_DATA_SIZE) // PDU = FC (1) + DATA
 #define MODBUS_RESPONSE_TIMEOUT			1000
