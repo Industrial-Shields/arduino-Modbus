@@ -4,7 +4,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 ModbusRTUMaster::ModbusRTUMaster(HardwareSerial &serial) : _serial(serial) {
-#if defined(ESP32)
+#if defined(ESP32) || defined(ARDUINO_ARCH_ZEPHYR)
 	_serial.flush();
 	_tx_buffer_size = _serial.availableForWrite();
 #endif
@@ -77,9 +77,9 @@ ModbusResponse ModbusRTUMaster::available() {
 		if (_serial.availableForWrite() >= 0x7f  - 1) {
 	#endif // SERIAL_TX_BUFFER_SIZE
 #endif // AVR
-#if defined(ESP32)
+#if defined(ESP32) || defined(ARDUINO_ARCH_ZEPHYR)
 		if (_serial.availableForWrite() >= _tx_buffer_size - 1) {
-#endif // ESP32
+#endif // defined(ESP32) || defined(ARDUINO_ARCH_ZEPHYR)
 			// Transmission finished -> start T3.5
 			setState(PostSending);
 			_last35Time = micros();

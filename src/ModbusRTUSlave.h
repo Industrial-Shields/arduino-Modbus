@@ -19,7 +19,7 @@ class ModbusRTUSlave : public ModbusSlave {
 	private:
 		// Configuration properties
 		HardwareSerial &_serial;
-#if defined(ESP32)
+#if defined(ESP32) || defined(ARDUINO_ARCH_ZEPHYR)
 		uint16_t _tx_buffer_size;
 #endif
 		uint32_t _t35us;
