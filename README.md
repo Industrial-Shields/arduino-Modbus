@@ -3,7 +3,7 @@
 
 The Modbus library provides a way to transform our PLCs in Modbus masters or slaves over various hardware interfaces, such as RS-485/RS-232 or Ethernet. It provides non-blocking functions for reading and writing Modbus data types, and features error handling and response retrieval mechanisms.
 
-## Gettings started
+## Getting started
 
 ### Prerequisites
 1. The [Arduino IDE](http://www.arduino.cc) 1.8.0 or higher
@@ -194,7 +194,7 @@ To map the coils, discrete inputs, holding registers and input registers address
 
 bool coils[NUM_COILS];
 bool discreteInputs[NUM_DISCRETE_INPUTS];
-uint16_t holdingRegistesr[NUM_HOLDING_REGISTERS];
+uint16_t holdingRegisters[NUM_HOLDING_REGISTERS];
 uint16_t inputRegisters[NUM_INPUT_REGISTERS];
 ```
 
