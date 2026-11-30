@@ -79,11 +79,11 @@ uint16_t analogInputs[numAnalogInputs];
 
 // Define the ModbusRTUSlave object with the Modbus RTU slave address,
 // using the RS-485, RS-232 or Serial1 port, depending on availability
-#if defined HAVE_RS485_HARD
+#if defined(IS_HAVE_RS485_HARD) || defined(HAVE_RS485_HARD)
 #include <RS485.h>
 ModbusRTUSlave modbus(RS485, MODBUS_ADDRESS);
 
-#elif defined HAVE_RS232_HARD
+#elif defined(IS_HAVE_RS232_HARD) || defined(HAVE_RS232_HARD)
 #include <RS232.h>
 ModbusRTUSlave modbus(RS232, MODBUS_ADDRESS);
 
@@ -114,9 +114,9 @@ void setup() {
   }
 
   // Start the serial port
-#if defined HAVE_RS485_HARD
+#if defined(IS_HAVE_RS485_HARD) || defined(HAVE_RS485_HARD)
   RS485.begin(MODBUS_BAUDRATE, MODBUS_DUPLEX, MODBUS_SERIAL_CONFIG);
-#elif defined HAVE_RS232_HARD
+#elif defined(IS_HAVE_RS232_HARD) || defined(HAVE_RS232_HARD)
   RS232.begin(MODBUS_BAUDRATE, MODBUS_SERIAL_CONFIG);
 #else
   Serial1.begin(MODBUS_BAUDRATE, MODBUS_SERIAL_CONFIG);

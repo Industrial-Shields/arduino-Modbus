@@ -36,11 +36,11 @@
 
 
 // Define the ModbusRTUMaster object, using the RS-485 or RS-232 port (depending on availability)
-#if defined HAVE_RS485_HARD
+#if defined(IS_HAVE_RS485_HARD) || defined(HAVE_RS485_HARD)
 #include <RS485.h>
 ModbusRTUMaster master(RS485);
 
-#elif defined HAVE_RS232_HARD
+#elif defined(IS_HAVE_RS232_HARD) || defined(HAVE_RS232_HARD)
 #include <RS232.h>
 ModbusRTUMaster master(RS232);
 
@@ -55,9 +55,9 @@ void setup() {
   Serial.begin(USB_SERIAL_BAUDRATE);
 
   // Start the serial port
-#if defined HAVE_RS485_HARD
+#if defined(IS_HAVE_RS485_HARD) || defined(HAVE_RS485_HARD)
   RS485.begin(MODBUS_BAUDRATE, MODBUS_DUPLEX, MODBUS_SERIAL_CONFIG);
-#elif defined HAVE_RS232_HARD
+#elif defined(IS_HAVE_RS232_HARD) || defined(HAVE_RS232_HARD)
   RS232.begin(MODBUS_BAUDRATE, MODBUS_SERIAL_CONFIG);
 #else
   Serial1.begin(MODBUS_BAUDRATE, MODBUS_SERIAL_CONFIG);
