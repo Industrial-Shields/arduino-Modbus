@@ -1,0 +1,57 @@
+name: Examples
+
+on:
+  push:
+    branches: [master, develop]
+    paths: &paths
+      - "src/**"
+      - "source-examples/**"
+      - "combinations-examples/**"
+      - "examples/**"
+      - "scripts/**"
+      - ".github/workflows/examples.yml"
+  pull_request:
+    paths: *paths
+
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    env:
+      BOARDS_URL: https://apps.industrialshields.com/main/arduino/boards/package_industrialshields_index.json
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that the generated examples are up to date
+        run: |
+          python3 scripts/generate_example.py > /dev/null
+          if [ -n "$(git status --porcelain -- examples)" ]; then
+            git status --short -- examples
+            echo "::error::The examples are out of date. Run scripts/generate_example.py and commit the result."
+            exit 1
+          fi
+
+      - uses: arduino/setup-arduino-cli@v2
+
+      # The cache key is the hash of the public package index, so the cores are only
+      # downloaded again when Industrial Shields publishes a new version
+      - name: Get the package index
+        id: index
+        run: echo "hash=$(curl -fsSL "$BOARDS_URL" | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache the Industrial Shields cores
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.arduino15
+          key: arduino15-${{ runner.os }}-${{ steps.index.outputs.hash }}
+
+      - name: Install the latest public Industrial Shields cores
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          arduino-cli config init --overwrite
+          arduino-cli config add board_manager.additional_urls "$BOARDS_URL"
+          arduino-cli core update-index
+          arduino-cli core install industrialshields:avr industrialshields:esp32
+
+      - name: Compile the examples
+        run: scripts/compile_examples.sh
