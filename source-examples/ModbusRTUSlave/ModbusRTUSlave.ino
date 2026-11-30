@@ -69,17 +69,21 @@ void setup() {
 
   // Init variables, inputs and outputs
   for (int i = 0; i < numDigitalOutputs; ++i) {
+    pinMode(digitalOutputsPins[i], OUTPUT);
     digitalOutputs[i] = false;
     digitalWrite(digitalOutputsPins[i], digitalOutputs[i]);
   }
   for (int i = 0; i < numDigitalInputs; ++i) {
+    pinMode(digitalInputsPins[i], INPUT);
     digitalInputs[i] = digitalRead(digitalInputsPins[i]);
   }
   for (int i = 0; i < numAnalogOutputs; ++i) {
+    pinMode(analogOutputsPins[i], OUTPUT);
     analogOutputs[i] = 0;
     analogWrite(analogOutputsPins[i], analogOutputs[i]);
   }
   for (int i = 0; i < numAnalogInputs; ++i) {
+    pinMode(analogInputsPins[i], INPUT);
     analogInputs[i] = analogRead(analogInputsPins[i]);
   }
 
