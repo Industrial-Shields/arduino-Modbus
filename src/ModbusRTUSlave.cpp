@@ -53,7 +53,7 @@ void ModbusRTUSlave::update() {
 			if (requestLen < 3) {
 				// Bad length error
 				// TODO notify to user
-#if DEBUG
+#ifdef DEBUG
 				Serial.println("Modbus bad length");
 #endif
 				setState(Idle);
@@ -64,7 +64,7 @@ void ModbusRTUSlave::update() {
 				if (crc != requestCRC) {
 					// Invalid CRC error
 					// TODO notify to user
-#if DEBUG
+#ifdef DEBUG
 					Serial.println("Modbus invalid CRC");
 #endif
 					setState(Idle);
