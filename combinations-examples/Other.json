@@ -1,0 +1,10 @@
+{
+  "name": "Other PLCs",
+  "pinSizeType": "uint32_t",
+  "digitalOutputs": [],
+  "digitalInputs": [],
+  "analogOutputs": [],
+  "analogInputs": [],
+  "relays": [],
+  "ethernet": true
+}
